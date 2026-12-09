@@ -166,61 +166,57 @@ slideshow: false
 
   /* ---------- Collage ---------- */
 
-  // Lay out one group (colour or black & white) on a 6-column grid, at most
-  // two photos per line. Even groups are plain pairs. Odd groups open with a
-  // feature block: one large photo (two lines tall) with two small ones stacked
-  // beside it, so no photo is left alone on a line. Every tile is 3:2.
-  function planGroup(n, mirror) {
-    const blocks = [];
-    let left = n;
-    if (n === 1) {
-      return [{ kind: 'single', size: 1 }];
+  // Split one group (colour or black & white) into blocks, at most two photos
+  // per line:
+  //   'feature' = one large photo with two small ones stacked beside it
+  //               (the two small heights add up to the large one),
+  //   'pair'    = two photos side by side,
+  //   'single'  = one photo (only for a group of one).
+  // Features and pairs alternate for variety, starting with a feature.
+  function planGroup(n) {
+    if (n === 1) { return ['single']; }
+    // Pick f features and p pairs with 3f + 2p = n, as balanced as possible.
+    let best = null;
+    for (let f = n % 2; 3 * f <= n; f += 2) {
+      const p = (n - 3 * f) / 2;
+      const d = Math.abs(f - p);
+      if (!best || d < best.d || (d === best.d && f > best.f)) { best = { f: f, p: p, d: d }; }
     }
-    if (n % 2 === 1) {
-      blocks.push({ kind: 'feature', size: 3, mirror: mirror });
-      left -= 3;
+    const kinds = [];
+    let f = best.f;
+    let p = best.p;
+    while (f > 0 || p > 0) {
+      if (f > 0) { kinds.push('feature'); f--; }
+      if (p > 0) { kinds.push('pair'); p--; }
     }
-    while (left > 0) {
-      blocks.push({ kind: 'pair', size: 2 });
-      left -= 2;
-    }
-    return blocks;
+    return kinds;
   }
 
-  // Which photo of a feature block is the large one: the first, or (mirrored,
-  // large photo on the right) the second, so the photos still read in order.
-  function isBig(block, k) {
-    return block.kind === 'feature' && k === (block.mirror ? 1 : 0);
-  }
-
+  const SIZE = { feature: 3, pair: 2, single: 1 };
   const collage = document.getElementById('photo-collage');
   let offset = 0;
   let features = 0;
 
   [colour, mono].forEach(function (group) {
     if (!group.length) { return; }
-    const grid = document.createElement('div');
-    grid.className = 'collage-group';
     let i = 0;
 
-    // The first large photo sits on the left, the next on the right, and so on.
-    const blocks = planGroup(group.length, features % 2 === 1);
-    if (blocks[0].kind === 'feature') { features++; }
-    blocks.forEach(function (block) {
-      for (let k = 0; k < block.size; k++, i++) {
+    planGroup(group.length).forEach(function (kind) {
+      // Large photos alternate sides: left, right, left, ...
+      const mirror = kind === 'feature' && features % 2 === 1;
+      if (kind === 'feature') { features++; }
+
+      const block = document.createElement('div');
+      block.className = 'collage-block is-' + kind + (mirror ? ' is-mirror' : '');
+
+      for (let k = 0; k < SIZE[kind]; k++, i++) {
         const idx = offset + i;
-        const big = isBig(block, k);
+        // The large photo is the first of its block, or the middle one when it
+        // sits on the right, so the photos still read in order.
+        const big = kind === 'feature' && k === (mirror ? 1 : 0);
         const tile = document.createElement('button');
         tile.type = 'button';
-        tile.className = 'collage-item' + (big ? ' is-feature' : '');
-        // Columns out of 6: large photo 4 (two lines tall), its neighbours 2,
-        // a pair 3 each, a lone photo all 6.
-        let col = 3;
-        if (block.kind === 'feature') { col = big ? 4 : 2; }
-        else if (block.kind === 'single') { col = 6; }
-        tile.style.setProperty('--col', String(col));
-        // On phones: two per line, with the large photo (or a lone one) full width.
-        tile.style.setProperty('--col-sm', (big || block.kind === 'single') ? '2' : '1');
+        tile.className = 'collage-item' + (big ? ' is-big' : '');
         tile.setAttribute('aria-label', 'Open photo ' + (idx + 1) + ' of ' + photos.length);
 
         const pic = document.createElement('img');
@@ -233,12 +229,13 @@ slideshow: false
         tile.appendChild(pic);
 
         tile.addEventListener('click', function () { openViewer(idx, tile); });
-        grid.appendChild(tile);
+        block.appendChild(tile);
       }
+
+      collage.appendChild(block);
     });
 
     offset += group.length;
-    collage.appendChild(grid);
   });
 
   /* ---------- Viewer for collage photos ---------- */
