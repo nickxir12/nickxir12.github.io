@@ -759,35 +759,48 @@ a.skip-to-content {
 .photo-carousel[hidden],
 .lightbox[hidden] { display: none !important; }
 
-/* Collage: colour group, then black & white group.
-   Six columns; rows of 2 span 3 each, rows of 3 span 2 each (set per photo
-   as --span), so every 3:2 photo keeps its shape with no cropping. */
+/* Collage: colour group, then black & white group, edge to edge with no gaps.
+   12-column grid; each photo's --col (columns spanned) is set by the script.
+   The feature photo spans 6 columns and 2 rows, exactly 2 x 2 small tiles,
+   so every 3:2 photo keeps its shape. */
 .photo-collage {
-  max-width: 1040px;
-  margin: 0 auto;
+  --collage-gutter: 1.5rem;
+  /* Wider than the text column: nearly the full window, up to 1600px. */
+  width: min(1600px, calc(100vw - 2 * var(--collage-gutter)));
+  /* The section is a centred flex column: start from its left edge, then pull
+     left by (collage width - section width) / 2 so the collage is centred. */
+  align-self: flex-start;
+  margin-left: calc(50% - min(800px, 50vw - var(--collage-gutter)));
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  background: var(--border);
 }
 
 .collage-group {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 10px;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 0;
 }
 
-.collage-group + .collage-group { margin-top: 10px; }
-
 .collage-item {
-  grid-column: span var(--span, 2);
+  grid-column: span var(--col, 4);
   display: block;
   position: relative;
+  min-width: 0;
   aspect-ratio: 1400 / 935;
   padding: 0;
   border: none;
-  border-radius: var(--radius-md);
+  border-radius: 0;
   overflow: hidden;
   background: var(--border);
-  box-shadow: var(--shadow-sm);
   cursor: zoom-in;
-  transition: box-shadow 0.3s ease;
+}
+
+/* The feature photo fills exactly two rows of small tiles. */
+.collage-item.is-feature {
+  grid-row: span 2;
+  aspect-ratio: auto;
 }
 
 .collage-item img {
@@ -795,15 +808,15 @@ a.skip-to-content {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.3s ease;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.collage-item:hover { box-shadow: var(--shadow-lg); }
-.collage-item:hover img { transform: scale(1.035); }
+.collage-item:hover img { transform: scale(1.04); }
 
 .collage-item:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+  z-index: 1;
 }
 
 /* Full-screen photo viewer */
@@ -892,14 +905,15 @@ a.skip-to-content {
 }
 
 @media (max-width: 640px) {
-  .collage-group {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 6px;
+  .photo-collage {
+    --collage-gutter: 0.6rem;
+    border-radius: var(--radius-md);
   }
-  .collage-group + .collage-group { margin-top: 6px; }
-  .collage-item {
-    grid-column: span var(--span-sm, 1);
-    border-radius: var(--radius-sm);
+  .collage-group { grid-template-columns: repeat(2, 1fr); }
+  .collage-item { grid-column: span var(--col-sm, 1); }
+  .collage-item.is-feature {
+    grid-row: span 1;
+    aspect-ratio: 1400 / 935;
   }
 
   .lightbox { padding: 1rem 0.75rem 5rem; }

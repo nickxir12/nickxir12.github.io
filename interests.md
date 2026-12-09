@@ -1,6 +1,8 @@
 ---
 title: "Personal"
 permalink: /Personal.html
+# Set to true to bring back the Slideshow view (and the Collage / Slideshow switch).
+slideshow: false
 ---
 
 {% include nav.html %}
@@ -13,15 +15,18 @@ permalink: /Personal.html
     <a class="photo-more" href="https://www.flickr.com/photos/203606562@N02/" target="_blank" rel="noopener">See more of my photos</a>
   </div>
 
-  <!-- Gallery layout switch: Collage (new) or Slideshow (the original carousel). -->
+  {% if page.slideshow %}
+  <!-- Gallery layout switch: Collage or Slideshow (the original carousel). -->
   <div class="gallery-views" role="tablist" aria-label="Gallery layout">
     <button type="button" class="gallery-view-btn is-active" role="tab" aria-selected="true" aria-controls="photo-collage" data-view="collage">Collage</button>
     <button type="button" class="gallery-view-btn" role="tab" aria-selected="false" aria-controls="photo-slideshow" data-view="slideshow">Slideshow</button>
   </div>
+  {% endif %}
 
   <!-- Filled in by the script below: colour photos first, then black & white. -->
-  <div class="photo-collage" id="photo-collage" role="tabpanel" aria-label="Photo collage"></div>
+  <div class="photo-collage" id="photo-collage" {% if page.slideshow %}role="tabpanel" {% endif %}aria-label="Photo collage"></div>
 
+  {% if page.slideshow %}
   <div class="photo-carousel" id="photo-slideshow" role="tabpanel" aria-label="Photo slideshow" hidden>
     <div class="carousel-stage">
       <div class="carousel-side carousel-side-prev">
@@ -43,6 +48,7 @@ permalink: /Personal.html
       </div>
     </div>
   </div>
+  {% endif %}
 
   <figure class="pull-quote">
     <blockquote>If you look for a meaning, you'll miss everything that happens.</blockquote>
@@ -64,17 +70,24 @@ permalink: /Personal.html
 <script>
 (function () {
   const base = 'assets/css/img/photos/';
+  // To add a photo: export it as a 1400 x 935 .webp into the photos folder and list it here.
+  // Names starting with "Bl_" are black & white and always go after the colour ones.
   const files = [
     'Col_1.webp',
+    'Col_2.webp',
     'Col_3.webp',
+    'Col_4.webp',
+    'Col_5.webp',
+    'Col_6.webp',
     'Col_7.webp',
     'Col_8.webp',
     'Col_9.webp',
     'Bl_1.webp',
-    'Bl_2.webp'
+    'Bl_2.webp',
+    'Bl_3.webp'
   ];
 
-  // Colour photos first, then black & white ("Bl_"), each kept in list order.
+  // Colour photos first, then black & white, each kept in list order.
   const colour = files.filter(function (f) { return f.indexOf('Bl_') !== 0; });
   const mono = files.filter(function (f) { return f.indexOf('Bl_') === 0; });
   const photos = colour.concat(mono).map(function (f) { return base + f; });
@@ -89,53 +102,6 @@ permalink: /Personal.html
     pre.src = photos[wrap(i)];
   }
 
-  /* ---------- Slideshow (original carousel) ---------- */
-
-  const SIDE = 3; // dots shown on each side of the photo
-  const img = document.getElementById('carousel-image');
-  const prevWrap = document.getElementById('dots-prev');
-  const nextWrap = document.getElementById('dots-next');
-  let index = 0;
-
-  function buildDots(container, offsets) {
-    container.innerHTML = '';
-    offsets.forEach(function (offset) {
-      const target = wrap(index + offset);
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.className = 'carousel-dot';
-      // Nearer photos read as more prominent.
-      dot.classList.add('step-' + Math.min(Math.abs(offset), SIDE));
-      dot.setAttribute('aria-label', 'Go to photo ' + (target + 1) + ' of ' + photos.length);
-      dot.addEventListener('click', function () { show(target); });
-      container.appendChild(dot);
-    });
-  }
-
-  function renderDots() {
-    // Left column counts back from the photo, right column counts forward.
-    buildDots(prevWrap, [-3, -2, -1]);
-    buildDots(nextWrap, [1, 2, 3]);
-  }
-
-  function show(next) {
-    index = wrap(next);
-    img.classList.add('is-swapping');
-    const loader = new Image();
-    loader.onload = function () {
-      img.src = photos[index];
-      img.classList.remove('is-swapping');
-    };
-    loader.src = photos[index];
-
-    renderDots();
-    preload(index + 1);
-    preload(index - 1);
-  }
-
-  document.querySelector('.carousel-prev').addEventListener('click', function () { show(index - 1); });
-  document.querySelector('.carousel-next').addEventListener('click', function () { show(index + 1); });
-
   // Swipe on touch devices.
   function onSwipe(el, handler) {
     let touchX = null;
@@ -148,28 +114,79 @@ permalink: /Personal.html
     }, { passive: true });
   }
 
-  const slideshow = document.getElementById('photo-slideshow');
-  onSwipe(slideshow, function (step) { show(index + step); });
+  /* ---------- Slideshow (original carousel; only when slideshow: true) ---------- */
 
-  show(0);
+  const slideshow = document.getElementById('photo-slideshow');
+  let slideStep = null;
+
+  if (slideshow) {
+    const SIDE = 3; // dots shown on each side of the photo
+    const img = document.getElementById('carousel-image');
+    const prevWrap = document.getElementById('dots-prev');
+    const nextWrap = document.getElementById('dots-next');
+    let index = 0;
+
+    const buildDots = function (container, offsets) {
+      container.innerHTML = '';
+      offsets.forEach(function (offset) {
+        const target = wrap(index + offset);
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'carousel-dot';
+        // Nearer photos read as more prominent.
+        dot.classList.add('step-' + Math.min(Math.abs(offset), SIDE));
+        dot.setAttribute('aria-label', 'Go to photo ' + (target + 1) + ' of ' + photos.length);
+        dot.addEventListener('click', function () { show(target); });
+        container.appendChild(dot);
+      });
+    };
+
+    const show = function (next) {
+      index = wrap(next);
+      img.classList.add('is-swapping');
+      const loader = new Image();
+      loader.onload = function () {
+        img.src = photos[index];
+        img.classList.remove('is-swapping');
+      };
+      loader.src = photos[index];
+
+      // Left column counts back from the photo, right column counts forward.
+      buildDots(prevWrap, [-3, -2, -1]);
+      buildDots(nextWrap, [1, 2, 3]);
+      preload(index + 1);
+      preload(index - 1);
+    };
+
+    slideStep = function (step) { show(index + step); };
+    document.querySelector('.carousel-prev').addEventListener('click', function () { slideStep(-1); });
+    document.querySelector('.carousel-next').addEventListener('click', function () { slideStep(1); });
+    onSwipe(slideshow, slideStep);
+    show(0);
+  }
 
   /* ---------- Collage ---------- */
 
-  // Split a group into rows of 2 and 3 (alternating, starting with 2),
-  // never leaving a photo alone on a row unless the group has only one.
-  function planRows(n) {
-    if (n <= 3) { return [n]; }
-    const rows = [];
+  // Lay out one group (colour or black & white) on a 12-column grid with no gaps.
+  // Five or more photos open with a feature block: one large photo (2 x 2 small
+  // tiles) with four small ones beside it. The rest fill rows of 4, 3 or 2,
+  // never leaving a photo alone on a row. Every tile is 3:2, so nothing is cropped.
+  function planGroup(n) {
+    const blocks = [];
     let left = n;
-    let size = 2;
-    while (left > 0) {
-      if (left <= 3) { rows.push(left); break; }
-      if (left - size === 1) { size = 5 - size; }
-      rows.push(size);
-      left -= size;
-      size = 5 - size;
+    if (n >= 5 && n !== 6) {
+      blocks.push({ feature: true, size: 5 });
+      left -= 5;
     }
-    return rows;
+    while (left > 0) {
+      let size;
+      if (left <= 4) { size = left; }
+      else if (left === 5 || left === 6) { size = 3; }
+      else { size = 4; }
+      blocks.push({ feature: false, size: size });
+      left -= size;
+    }
+    return blocks;
   }
 
   const collage = document.getElementById('photo-collage');
@@ -181,17 +198,18 @@ permalink: /Personal.html
     grid.className = 'collage-group';
     let i = 0;
 
-    planRows(group.length).forEach(function (count) {
-      for (let r = 0; r < count; r++, i++) {
+    planGroup(group.length).forEach(function (block) {
+      for (let k = 0; k < block.size; k++, i++) {
         const idx = offset + i;
+        const big = block.feature && k === 0;
         const tile = document.createElement('button');
         tile.type = 'button';
-        tile.className = 'collage-item';
-        // Six-column grid: a row of 2 spans 3 columns each, a row of 3 spans 2.
-        // Every photo is 3:2, so each row has one height and nothing is cropped.
-        tile.style.setProperty('--span', String(6 / count));
+        tile.className = 'collage-item' + (big ? ' is-feature' : '');
+        // Columns out of 12: feature photo 6 (and two rows tall), its neighbours 3,
+        // otherwise 12 / photos-in-row.
+        tile.style.setProperty('--col', String(block.feature ? (big ? 6 : 3) : 12 / block.size));
         // On phones: two per row, with the first photo of an odd-sized group full width.
-        tile.style.setProperty('--span-sm', (group.length % 2 === 1 && i === 0) ? '2' : '1');
+        tile.style.setProperty('--col-sm', (group.length % 2 === 1 && i === 0) ? '2' : '1');
         tile.setAttribute('aria-label', 'Open photo ' + (idx + 1) + ' of ' + photos.length);
 
         const pic = document.createElement('img');
@@ -200,7 +218,7 @@ permalink: /Personal.html
         pic.width = 1400;
         pic.height = 935;
         pic.decoding = 'async';
-        if (idx === 0) { pic.fetchPriority = 'high'; } else if (idx > 4) { pic.loading = 'lazy'; }
+        if (idx === 0) { pic.fetchPriority = 'high'; } else if (idx > 5) { pic.loading = 'lazy'; }
         tile.appendChild(pic);
 
         tile.addEventListener('click', function () { openViewer(idx, tile); });
@@ -252,7 +270,7 @@ permalink: /Personal.html
   });
   onSwipe(viewer, function (step) { viewerShow(viewerIndex + step); });
 
-  /* ---------- Layout switch ---------- */
+  /* ---------- Layout switch (only when slideshow: true) ---------- */
 
   const tabs = document.querySelectorAll('.gallery-view-btn');
   const panels = { collage: collage, slideshow: slideshow };
@@ -263,7 +281,9 @@ permalink: /Personal.html
       t.classList.toggle('is-active', on);
       t.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-    Object.keys(panels).forEach(function (k) { panels[k].hidden = (k !== view); });
+    Object.keys(panels).forEach(function (k) {
+      if (panels[k]) { panels[k].hidden = (k !== view); }
+    });
   }
 
   tabs.forEach(function (t) {
@@ -279,9 +299,9 @@ permalink: /Personal.html
       else if (e.key === 'ArrowRight') { viewerShow(viewerIndex + 1); }
       return;
     }
-    if (slideshow.hidden) { return; }
-    if (e.key === 'ArrowLeft') { show(index - 1); }
-    else if (e.key === 'ArrowRight') { show(index + 1); }
+    if (!slideStep || slideshow.hidden) { return; }
+    if (e.key === 'ArrowLeft') { slideStep(-1); }
+    else if (e.key === 'ArrowRight') { slideStep(1); }
   });
 })();
 </script>
