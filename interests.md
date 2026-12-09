@@ -76,7 +76,6 @@ slideshow: false
     'Col_1.webp',
     'Col_2.webp',
     'Col_3.webp',
-    'Col_4.webp',
     'Col_5.webp',
     'Col_6.webp',
     'Col_7.webp',
@@ -167,30 +166,36 @@ slideshow: false
 
   /* ---------- Collage ---------- */
 
-  // Lay out one group (colour or black & white) on a 12-column grid with no gaps.
-  // Five or more photos open with a feature block: one large photo (2 x 2 small
-  // tiles) with four small ones beside it. The rest fill rows of 4, 3 or 2,
-  // never leaving a photo alone on a row. Every tile is 3:2, so nothing is cropped.
-  function planGroup(n) {
+  // Lay out one group (colour or black & white) on a 6-column grid, at most
+  // two photos per line. Even groups are plain pairs. Odd groups open with a
+  // feature block: one large photo (two lines tall) with two small ones stacked
+  // beside it, so no photo is left alone on a line. Every tile is 3:2.
+  function planGroup(n, mirror) {
     const blocks = [];
     let left = n;
-    if (n >= 5 && n !== 6) {
-      blocks.push({ feature: true, size: 5 });
-      left -= 5;
+    if (n === 1) {
+      return [{ kind: 'single', size: 1 }];
+    }
+    if (n % 2 === 1) {
+      blocks.push({ kind: 'feature', size: 3, mirror: mirror });
+      left -= 3;
     }
     while (left > 0) {
-      let size;
-      if (left <= 4) { size = left; }
-      else if (left === 5 || left === 6) { size = 3; }
-      else { size = 4; }
-      blocks.push({ feature: false, size: size });
-      left -= size;
+      blocks.push({ kind: 'pair', size: 2 });
+      left -= 2;
     }
     return blocks;
   }
 
+  // Which photo of a feature block is the large one: the first, or (mirrored,
+  // large photo on the right) the second, so the photos still read in order.
+  function isBig(block, k) {
+    return block.kind === 'feature' && k === (block.mirror ? 1 : 0);
+  }
+
   const collage = document.getElementById('photo-collage');
   let offset = 0;
+  let features = 0;
 
   [colour, mono].forEach(function (group) {
     if (!group.length) { return; }
@@ -198,18 +203,24 @@ slideshow: false
     grid.className = 'collage-group';
     let i = 0;
 
-    planGroup(group.length).forEach(function (block) {
+    // The first large photo sits on the left, the next on the right, and so on.
+    const blocks = planGroup(group.length, features % 2 === 1);
+    if (blocks[0].kind === 'feature') { features++; }
+    blocks.forEach(function (block) {
       for (let k = 0; k < block.size; k++, i++) {
         const idx = offset + i;
-        const big = block.feature && k === 0;
+        const big = isBig(block, k);
         const tile = document.createElement('button');
         tile.type = 'button';
         tile.className = 'collage-item' + (big ? ' is-feature' : '');
-        // Columns out of 12: feature photo 6 (and two rows tall), its neighbours 3,
-        // otherwise 12 / photos-in-row.
-        tile.style.setProperty('--col', String(block.feature ? (big ? 6 : 3) : 12 / block.size));
-        // On phones: two per row, with the first photo of an odd-sized group full width.
-        tile.style.setProperty('--col-sm', (group.length % 2 === 1 && i === 0) ? '2' : '1');
+        // Columns out of 6: large photo 4 (two lines tall), its neighbours 2,
+        // a pair 3 each, a lone photo all 6.
+        let col = 3;
+        if (block.kind === 'feature') { col = big ? 4 : 2; }
+        else if (block.kind === 'single') { col = 6; }
+        tile.style.setProperty('--col', String(col));
+        // On phones: two per line, with the large photo (or a lone one) full width.
+        tile.style.setProperty('--col-sm', (big || block.kind === 'single') ? '2' : '1');
         tile.setAttribute('aria-label', 'Open photo ' + (idx + 1) + ' of ' + photos.length);
 
         const pic = document.createElement('img');

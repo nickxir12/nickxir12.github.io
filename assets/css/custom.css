@@ -759,45 +759,45 @@ a.skip-to-content {
 .photo-carousel[hidden],
 .lightbox[hidden] { display: none !important; }
 
-/* Collage: colour group, then black & white group, edge to edge with no gaps.
-   12-column grid; each photo's --col (columns spanned) is set by the script.
-   The feature photo spans 6 columns and 2 rows, exactly 2 x 2 small tiles,
-   so every 3:2 photo keeps its shape. */
+/* Collage: colour group, then black & white group, with a thin gap.
+   6-column grid, at most two photos per line; each photo's --col (columns
+   spanned) is set by the script. A feature photo spans 4 columns and 2 lines,
+   with two small photos stacked beside it. */
 .photo-collage {
   --collage-gutter: 1.5rem;
+  --collage-gap: 6px;
   /* Wider than the text column: nearly the full window, up to 1600px. */
   width: min(1600px, calc(100vw - 2 * var(--collage-gutter)));
   /* The section is a centred flex column: start from its left edge, then pull
      left by (collage width - section width) / 2 so the collage is centred. */
   align-self: flex-start;
   margin-left: calc(50% - min(800px, 50vw - var(--collage-gutter)));
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-md);
-  background: var(--border);
 }
 
 .collage-group {
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 0;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--collage-gap);
 }
 
+.collage-group + .collage-group { margin-top: var(--collage-gap); }
+
 .collage-item {
-  grid-column: span var(--col, 4);
+  grid-column: span var(--col, 3);
   display: block;
   position: relative;
   min-width: 0;
   aspect-ratio: 1400 / 935;
   padding: 0;
   border: none;
-  border-radius: 0;
+  border-radius: 4px;
   overflow: hidden;
   background: var(--border);
   cursor: zoom-in;
 }
 
-/* The feature photo fills exactly two rows of small tiles. */
+/* The feature photo fills the height of the two small photos beside it
+   (the gap trims it by a pixel or two, which object-fit hides). */
 .collage-item.is-feature {
   grid-row: span 2;
   aspect-ratio: auto;
@@ -907,13 +907,15 @@ a.skip-to-content {
 @media (max-width: 640px) {
   .photo-collage {
     --collage-gutter: 0.6rem;
-    border-radius: var(--radius-md);
+    --collage-gap: 4px;
   }
   .collage-group { grid-template-columns: repeat(2, 1fr); }
   .collage-item { grid-column: span var(--col-sm, 1); }
+  /* The large photo goes first, full width, then the rest in pairs. */
   .collage-item.is-feature {
     grid-row: span 1;
     aspect-ratio: 1400 / 935;
+    order: -1;
   }
 
   .lightbox { padding: 1rem 0.75rem 5rem; }
