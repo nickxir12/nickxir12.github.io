@@ -766,12 +766,12 @@ a.skip-to-content {
 .photo-collage {
   --collage-gutter: 1.5rem;
   --collage-gap: 6px;
-  /* Wider than the text column: nearly the full window, up to 1600px. */
-  width: min(1600px, calc(100vw - 2 * var(--collage-gutter)));
+  /* Up to 1040px wide (on phones, nearly the full window). */
+  width: min(1040px, calc(100vw - 2 * var(--collage-gutter)));
   /* The section is a centred flex column: start from its left edge, then pull
      left by (collage width - section width) / 2 so the collage is centred. */
   align-self: flex-start;
-  margin-left: calc(50% - min(800px, 50vw - var(--collage-gutter)));
+  margin-left: calc(50% - min(520px, 50vw - var(--collage-gutter)));
 }
 
 .collage-group {
