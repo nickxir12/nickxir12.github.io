@@ -12,7 +12,6 @@ slideshow: false
 <section class="section-box personal-section">
   <div class="personal-header">
     <h2 class="section-title">Photography</h2>
-    <a class="photo-more" href="https://www.flickr.com/photos/203606562@N02/" target="_blank" rel="noopener">See more of my photos</a>
   </div>
 
   {% if page.slideshow %}
@@ -50,10 +49,9 @@ slideshow: false
   </div>
   {% endif %}
 
-  <figure class="pull-quote">
-    <blockquote>If you look for a meaning, you'll miss everything that happens.</blockquote>
-    <figcaption>— Andrei Tarkovsky</figcaption>
-  </figure>
+  <div class="photo-more-wrap">
+    <a class="photo-more" href="https://www.flickr.com/photos/203606562@N02/" target="_blank" rel="noopener">See more of my photos</a>
+  </div>
 </section>
 
 <!-- Full-screen viewer for collage photos -->
