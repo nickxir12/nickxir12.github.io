@@ -3,8 +3,6 @@ title: "About"
 permalink: /about.html
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/custom.css?v=41' | relative_url }}">
-
 {% include nav.html %}
 
 ---

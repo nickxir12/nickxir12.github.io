@@ -3,8 +3,6 @@ title: "Personal"
 permalink: /Personal.html
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/custom.css?v=41' | relative_url }}">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 {% include nav.html %}
 
 ---
@@ -12,7 +10,12 @@ permalink: /Personal.html
 <section class="section-box personal-section">
   <div class="personal-header">
     <h2 class="section-title">Photography</h2>
-    <p class="subtext photo-caption">I enjoy capturing moments with my camera. <a class="photo-link no-underline" href="https://www.flickr.com/photos/203606562@N02/" target="_blank" rel="noopener">See more of my photos <i class="fas fa-arrow-right" style="font-size:0.72em;"></i></a></p>
+    <p class="subtext photo-caption">I enjoy capturing moments with my camera.</p>
+    <a class="photo-cta" href="https://www.flickr.com/photos/203606562@N02/" target="_blank" rel="noopener">
+      <i class="fab fa-flickr" aria-hidden="true"></i>
+      <span>See more of my photos</span>
+      <i class="fas fa-arrow-right photo-cta-arrow" aria-hidden="true"></i>
+    </a>
   </div>
 
   <div class="photo-carousel">

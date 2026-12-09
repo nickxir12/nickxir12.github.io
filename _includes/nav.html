@@ -3,11 +3,14 @@
     <a class="nav-brand" href="/index.html">NX</a>
     <div class="nav-menu">
       {% assign nav_links = "/index.html:Home, /projects.html:Projects, /Personal.html:Personal" | split: "," %}
+      {% comment %} The home page's url is "/", so map it to its nav link. {% endcomment %}
+      {% assign here = page.url %}
+      {% if here == "/" %}{% assign here = "/index.html" %}{% endif %}
       {% for item in nav_links %}
         {% assign parts = item | strip | split: ":" %}
         {% assign link = parts[0] %}
         {% assign label = parts[1] %}
-        {% if page.url == link or page.permalink == link %}
+        {% if here == link or page.permalink == link %}
           <a class="active" href="{{ link }}">{{ label }}</a>
         {% else %}
           <a href="{{ link }}">{{ label }}</a>
