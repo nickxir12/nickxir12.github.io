@@ -629,6 +629,15 @@ a.skip-to-content {
   outline-offset: 3px;
 }
 
+/* Overview figure shown under a paper's links */
+.project-figure {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  margin: 1.2rem auto 0.2rem;
+}
+
 /* =============================
    GENERIC CARDS
 ============================= */

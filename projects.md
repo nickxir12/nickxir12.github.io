@@ -4,7 +4,7 @@ permalink: /projects.html
 ---
 
 
-<link rel="stylesheet" href="{{ '/assets/css/custom.css?v=41' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/custom.css?v=42' | relative_url }}">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -47,7 +47,9 @@ permalink: /projects.html
       <p>Paper showing that LLMs encode <em>knowing</em> a math problem is unsolvable separately from <em>saying</em> so, as distinct linearly decodable directions.</p>
       <div class="paper-links">
         <a class="paper-link" href="https://arxiv.org/abs/2607.05013" target="_blank" rel="noopener" title="arXiv preprint" aria-label="arXiv preprint"><i class="ai ai-arxiv"></i></a>
+        <a class="paper-link paper-link-gh" href="https://github.com/nickxir12/KnowledgeVerbalization" target="_blank" rel="noopener" title="Code on GitHub" aria-label="Code on GitHub"><i class="fab fa-github"></i></a>
       </div>
+      <img class="project-figure" src="{{ '/assets/css/img/Projects/Figure_Verb.png' | relative_url }}" alt="Diagram: an unsolvable license-plate problem; internal probing shows the model's Knowledge direction says the problem is unsolvable (K = +0.72) while its Verbalization direction says it will output a solution (V = -2.59), and the response gives the answer 1170." loading="lazy">
     </div>
 
     <div class="project-card card">
@@ -72,6 +74,7 @@ permalink: /projects.html
       <p class="conference-note">Accepted at Interspeech 2026.</p>
       <div class="paper-links">
         <a class="paper-link" href="https://arxiv.org/abs/2607.12686" target="_blank" rel="noopener" title="arXiv preprint" aria-label="arXiv preprint"><i class="ai ai-arxiv"></i></a>
+        <a class="paper-link paper-link-gh" href="https://github.com/nickxir12/All-Interactions-Matter" target="_blank" rel="noopener" title="Code on GitHub" aria-label="Code on GitHub"><i class="fab fa-github"></i></a>
       </div>
     </div>
 
