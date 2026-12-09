@@ -683,49 +683,230 @@ a.skip-to-content {
   margin: 0.4rem auto 0;
 }
 
-/* "See more of my photos" pill linking to Flickr */
-.photo-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin-top: 0.85rem;
-  padding: 0.5rem 1.1rem 0.5rem 0.95rem;
-  border: 1.5px solid var(--border);
-  border-radius: 999px;
-  background: var(--bg-surface);
+/* "See more of my photos": a plain text link with a soft accent underline */
+.photo-more {
+  display: inline-block;
+  margin-top: 0.7rem;
+  font-size: 0.98rem;
+  font-weight: 500;
   color: var(--text-secondary) !important;
-  font-size: 0.9rem;
-  font-weight: 600;
-  line-height: 1.2;
-  box-shadow: var(--shadow-sm);
-  transition: border-color 0.2s, background 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
+  text-decoration: underline !important;
+  text-decoration-color: rgba(232,145,74,0.45) !important;
+  text-decoration-thickness: 1.5px !important;
+  text-underline-offset: 5px;
+  transition: color 0.2s, text-decoration-color 0.2s, text-underline-offset 0.2s;
 }
 
-.photo-cta .fa-flickr {
-  font-size: 1.1rem;
-  color: var(--accent);
-}
-
-.photo-cta-arrow {
-  font-size: 0.75rem;
-  color: var(--accent);
-  transition: transform 0.2s;
-}
-
-.photo-cta:hover {
-  border-color: var(--accent);
-  background: var(--bg-card-hover);
+.photo-more:hover {
   color: var(--accent-deep) !important;
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-  text-decoration: none !important;
+  text-decoration-color: var(--accent) !important;
+  text-underline-offset: 7px;
 }
 
-.photo-cta:hover .photo-cta-arrow { transform: translateX(3px); }
+.photo-more:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
 
-.photo-cta:focus-visible {
+/* Collage / Slideshow switch: two text tabs, the active one underlined */
+.gallery-views {
+  display: flex;
+  justify-content: center;
+  gap: 1.8rem;
+  margin: 0 auto 1.5rem;
+}
+
+.gallery-view-btn {
+  position: relative;
+  padding: 0.3rem 0.1rem;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.gallery-view-btn::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-blue));
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+
+.gallery-view-btn:hover { color: var(--text-secondary); }
+.gallery-view-btn.is-active { color: var(--heading); }
+.gallery-view-btn.is-active::after { transform: scaleX(1); }
+
+.gallery-view-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.photo-collage[hidden],
+.photo-carousel[hidden],
+.lightbox[hidden] { display: none !important; }
+
+/* Collage: colour group, then black & white group.
+   Six columns; rows of 2 span 3 each, rows of 3 span 2 each (set per photo
+   as --span), so every 3:2 photo keeps its shape with no cropping. */
+.photo-collage {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.collage-group {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+
+.collage-group + .collage-group { margin-top: 10px; }
+
+.collage-item {
+  grid-column: span var(--span, 2);
+  display: block;
+  position: relative;
+  aspect-ratio: 1400 / 935;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--border);
+  box-shadow: var(--shadow-sm);
+  cursor: zoom-in;
+  transition: box-shadow 0.3s ease;
+}
+
+.collage-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.3s ease;
+}
+
+.collage-item:hover { box-shadow: var(--shadow-lg); }
+.collage-item:hover img { transform: scale(1.035); }
+
+.collage-item:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+
+/* Full-screen photo viewer */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  padding: 2rem;
+  background: rgba(18, 14, 10, 0.92);
+  backdrop-filter: blur(4px);
+  animation: lightboxIn 0.2s ease;
+}
+
+@keyframes lightboxIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.lightbox-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.lightbox-figure img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(1400px, calc(100vw - 10rem));
+  max-height: calc(100vh - 6.5rem);
+  border-radius: 8px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.lightbox-count {
+  margin-top: 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.lightbox-arrow,
+.lightbox-close {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.lightbox-arrow:hover,
+.lightbox-close:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: scale(1.06);
+}
+
+.lightbox-arrow:focus-visible,
+.lightbox-close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.1rem;
+  width: 42px;
+  height: 42px;
+}
+
+@media (max-width: 640px) {
+  .collage-group {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+  .collage-group + .collage-group { margin-top: 6px; }
+  .collage-item {
+    grid-column: span var(--span-sm, 1);
+    border-radius: var(--radius-sm);
+  }
+
+  .lightbox { padding: 1rem 0.75rem 5rem; }
+  .lightbox-figure img { max-width: calc(100vw - 1.5rem); max-height: calc(100vh - 9rem); }
+  .lightbox-arrow { position: absolute; bottom: 1.4rem; }
+  .lightbox-prev { left: calc(50% - 60px); }
+  .lightbox-next { right: calc(50% - 60px); }
 }
 
 .photo-link { color: var(--accent) !important; font-weight: 600; }

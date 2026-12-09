@@ -10,15 +10,19 @@ permalink: /Personal.html
 <section class="section-box personal-section">
   <div class="personal-header">
     <h2 class="section-title">Photography</h2>
-    <p class="subtext photo-caption">I enjoy capturing moments with my camera.</p>
-    <a class="photo-cta" href="https://www.flickr.com/photos/203606562@N02/" target="_blank" rel="noopener">
-      <i class="fab fa-flickr" aria-hidden="true"></i>
-      <span>See more of my photos</span>
-      <i class="fas fa-arrow-right photo-cta-arrow" aria-hidden="true"></i>
-    </a>
+    <a class="photo-more" href="https://www.flickr.com/photos/203606562@N02/" target="_blank" rel="noopener">See more of my photos</a>
   </div>
 
-  <div class="photo-carousel">
+  <!-- Gallery layout switch: Collage (new) or Slideshow (the original carousel). -->
+  <div class="gallery-views" role="tablist" aria-label="Gallery layout">
+    <button type="button" class="gallery-view-btn is-active" role="tab" aria-selected="true" aria-controls="photo-collage" data-view="collage">Collage</button>
+    <button type="button" class="gallery-view-btn" role="tab" aria-selected="false" aria-controls="photo-slideshow" data-view="slideshow">Slideshow</button>
+  </div>
+
+  <!-- Filled in by the script below: colour photos first, then black & white. -->
+  <div class="photo-collage" id="photo-collage" role="tabpanel" aria-label="Photo collage"></div>
+
+  <div class="photo-carousel" id="photo-slideshow" role="tabpanel" aria-label="Photo slideshow" hidden>
     <div class="carousel-stage">
       <div class="carousel-side carousel-side-prev">
         <div class="carousel-dots" id="dots-prev" aria-label="Previous photos"></div>
@@ -28,7 +32,7 @@ permalink: /Personal.html
       </div>
 
       <figure class="photo-frame">
-        <img id="carousel-image" src="assets/css/img/photos/Col_1.webp" alt="Photography by Nikolas Xiros" width="1400" height="935" fetchpriority="high">
+        <img id="carousel-image" src="assets/css/img/photos/Col_1.webp" alt="Photography by Nikolas Xiros" width="1400" height="935">
       </figure>
 
       <div class="carousel-side carousel-side-next">
@@ -46,10 +50,21 @@ permalink: /Personal.html
   </figure>
 </section>
 
+<!-- Full-screen viewer for collage photos -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button class="lightbox-close" type="button" aria-label="Close photo viewer"><i class="fas fa-xmark"></i></button>
+  <button class="lightbox-arrow lightbox-prev" type="button" aria-label="Previous photo"><i class="fas fa-chevron-left"></i></button>
+  <figure class="lightbox-figure">
+    <img id="lightbox-image" src="" alt="Photography by Nikolas Xiros" width="1400" height="935">
+    <figcaption class="lightbox-count" id="lightbox-count"></figcaption>
+  </figure>
+  <button class="lightbox-arrow lightbox-next" type="button" aria-label="Next photo"><i class="fas fa-chevron-right"></i></button>
+</div>
+
 <script>
 (function () {
   const base = 'assets/css/img/photos/';
-  const photos = [
+  const files = [
     'Col_1.webp',
     'Col_3.webp',
     'Col_7.webp',
@@ -57,17 +72,30 @@ permalink: /Personal.html
     'Col_9.webp',
     'Bl_1.webp',
     'Bl_2.webp'
-  ].map(function (f) { return base + f; });
+  ];
+
+  // Colour photos first, then black & white ("Bl_"), each kept in list order.
+  const colour = files.filter(function (f) { return f.indexOf('Bl_') !== 0; });
+  const mono = files.filter(function (f) { return f.indexOf('Bl_') === 0; });
+  const photos = colour.concat(mono).map(function (f) { return base + f; });
+
+  function wrap(i) {
+    return (i % photos.length + photos.length) % photos.length;
+  }
+
+  // Warm the neighbours so the next click feels instant.
+  function preload(i) {
+    const pre = new Image();
+    pre.src = photos[wrap(i)];
+  }
+
+  /* ---------- Slideshow (original carousel) ---------- */
 
   const SIDE = 3; // dots shown on each side of the photo
   const img = document.getElementById('carousel-image');
   const prevWrap = document.getElementById('dots-prev');
   const nextWrap = document.getElementById('dots-next');
   let index = 0;
-
-  function wrap(i) {
-    return (i % photos.length + photos.length) % photos.length;
-  }
 
   function buildDots(container, offsets) {
     container.innerHTML = '';
@@ -90,12 +118,6 @@ permalink: /Personal.html
     buildDots(nextWrap, [1, 2, 3]);
   }
 
-  // Warm the neighbours so arrow clicks feel instant.
-  function preload(i) {
-    const pre = new Image();
-    pre.src = photos[wrap(i)];
-  }
-
   function show(next) {
     index = wrap(next);
     img.classList.add('is-swapping');
@@ -114,22 +136,152 @@ permalink: /Personal.html
   document.querySelector('.carousel-prev').addEventListener('click', function () { show(index - 1); });
   document.querySelector('.carousel-next').addEventListener('click', function () { show(index + 1); });
 
+  // Swipe on touch devices.
+  function onSwipe(el, handler) {
+    let touchX = null;
+    el.addEventListener('touchstart', function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
+    el.addEventListener('touchend', function (e) {
+      if (touchX === null) { return; }
+      const delta = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(delta) > 45) { handler(delta < 0 ? 1 : -1); }
+      touchX = null;
+    }, { passive: true });
+  }
+
+  const slideshow = document.getElementById('photo-slideshow');
+  onSwipe(slideshow, function (step) { show(index + step); });
+
+  show(0);
+
+  /* ---------- Collage ---------- */
+
+  // Split a group into rows of 2 and 3 (alternating, starting with 2),
+  // never leaving a photo alone on a row unless the group has only one.
+  function planRows(n) {
+    if (n <= 3) { return [n]; }
+    const rows = [];
+    let left = n;
+    let size = 2;
+    while (left > 0) {
+      if (left <= 3) { rows.push(left); break; }
+      if (left - size === 1) { size = 5 - size; }
+      rows.push(size);
+      left -= size;
+      size = 5 - size;
+    }
+    return rows;
+  }
+
+  const collage = document.getElementById('photo-collage');
+  let offset = 0;
+
+  [colour, mono].forEach(function (group) {
+    if (!group.length) { return; }
+    const grid = document.createElement('div');
+    grid.className = 'collage-group';
+    let i = 0;
+
+    planRows(group.length).forEach(function (count) {
+      for (let r = 0; r < count; r++, i++) {
+        const idx = offset + i;
+        const tile = document.createElement('button');
+        tile.type = 'button';
+        tile.className = 'collage-item';
+        // Six-column grid: a row of 2 spans 3 columns each, a row of 3 spans 2.
+        // Every photo is 3:2, so each row has one height and nothing is cropped.
+        tile.style.setProperty('--span', String(6 / count));
+        // On phones: two per row, with the first photo of an odd-sized group full width.
+        tile.style.setProperty('--span-sm', (group.length % 2 === 1 && i === 0) ? '2' : '1');
+        tile.setAttribute('aria-label', 'Open photo ' + (idx + 1) + ' of ' + photos.length);
+
+        const pic = document.createElement('img');
+        pic.src = photos[idx];
+        pic.alt = '';
+        pic.width = 1400;
+        pic.height = 935;
+        pic.decoding = 'async';
+        if (idx === 0) { pic.fetchPriority = 'high'; } else if (idx > 4) { pic.loading = 'lazy'; }
+        tile.appendChild(pic);
+
+        tile.addEventListener('click', function () { openViewer(idx, tile); });
+        grid.appendChild(tile);
+      }
+    });
+
+    offset += group.length;
+    collage.appendChild(grid);
+  });
+
+  /* ---------- Viewer for collage photos ---------- */
+
+  const viewer = document.getElementById('lightbox');
+  const viewerImg = document.getElementById('lightbox-image');
+  const viewerCount = document.getElementById('lightbox-count');
+  const viewerClose = viewer.querySelector('.lightbox-close');
+  let viewerIndex = 0;
+  let returnFocus = null;
+
+  function viewerShow(i) {
+    viewerIndex = wrap(i);
+    viewerImg.src = photos[viewerIndex];
+    viewerCount.textContent = (viewerIndex + 1) + ' / ' + photos.length;
+    preload(viewerIndex + 1);
+    preload(viewerIndex - 1);
+  }
+
+  function openViewer(i, from) {
+    returnFocus = from;
+    viewerShow(i);
+    viewer.hidden = false;
+    document.body.style.overflow = 'hidden';
+    viewerClose.focus();
+  }
+
+  function closeViewer() {
+    viewer.hidden = true;
+    document.body.style.overflow = '';
+    if (returnFocus) { returnFocus.focus(); }
+  }
+
+  viewerClose.addEventListener('click', closeViewer);
+  viewer.querySelector('.lightbox-prev').addEventListener('click', function () { viewerShow(viewerIndex - 1); });
+  viewer.querySelector('.lightbox-next').addEventListener('click', function () { viewerShow(viewerIndex + 1); });
+  // Clicking the dark backdrop (not the photo or a button) closes the viewer.
+  viewer.addEventListener('click', function (e) {
+    if (e.target === viewer || e.target.classList.contains('lightbox-figure')) { closeViewer(); }
+  });
+  onSwipe(viewer, function (step) { viewerShow(viewerIndex + step); });
+
+  /* ---------- Layout switch ---------- */
+
+  const tabs = document.querySelectorAll('.gallery-view-btn');
+  const panels = { collage: collage, slideshow: slideshow };
+
+  function setView(view) {
+    tabs.forEach(function (t) {
+      const on = t.getAttribute('data-view') === view;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    Object.keys(panels).forEach(function (k) { panels[k].hidden = (k !== view); });
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { setView(t.getAttribute('data-view')); });
+  });
+
+  /* ---------- Keyboard ---------- */
+
   document.addEventListener('keydown', function (e) {
+    if (!viewer.hidden) {
+      if (e.key === 'Escape') { closeViewer(); }
+      else if (e.key === 'ArrowLeft') { viewerShow(viewerIndex - 1); }
+      else if (e.key === 'ArrowRight') { viewerShow(viewerIndex + 1); }
+      return;
+    }
+    if (slideshow.hidden) { return; }
     if (e.key === 'ArrowLeft') { show(index - 1); }
     else if (e.key === 'ArrowRight') { show(index + 1); }
   });
-
-  // Swipe on touch devices.
-  let touchX = null;
-  const stage = document.querySelector('.photo-carousel');
-  stage.addEventListener('touchstart', function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
-  stage.addEventListener('touchend', function (e) {
-    if (touchX === null) { return; }
-    const delta = e.changedTouches[0].clientX - touchX;
-    if (Math.abs(delta) > 45) { show(delta < 0 ? index + 1 : index - 1); }
-    touchX = null;
-  }, { passive: true });
-
-  show(0);
 })();
 </script>
