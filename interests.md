@@ -80,7 +80,10 @@ slideshow: false
   <button class="lightbox-arrow lightbox-prev" type="button" aria-label="Previous photo"><i class="fas fa-chevron-left"></i></button>
   <figure class="lightbox-figure">
     <img id="lightbox-image" src="" alt="Photography by Nikolas Xiros" width="1400" height="935">
-    <figcaption class="lightbox-count" id="lightbox-count"></figcaption>
+    <figcaption class="lightbox-caption-wrap">
+      <span class="lightbox-caption" id="lightbox-caption"></span>
+      <span class="lightbox-count" id="lightbox-count"></span>
+    </figcaption>
   </figure>
   <button class="lightbox-arrow lightbox-next" type="button" aria-label="Next photo"><i class="fas fa-chevron-right"></i></button>
 </div>
@@ -104,10 +107,28 @@ slideshow: false
     'Bl_3.webp'
   ];
 
+  // A short note shown under each photo when it is opened. Leave a photo out
+  // (or use '') to show no note.
+  const captions = {
+    'Col_1.webp': 'Beijing, China · Summer 2025',
+    'Col_2.webp': '',
+    'Col_3.webp': '',
+    'Col_5.webp': '',
+    'Col_6.webp': '',
+    'Col_7.webp': '',
+    'Col_8.webp': '',
+    'Col_9.webp': '',
+    'Bl_1.webp': '',
+    'Bl_2.webp': '',
+    'Bl_3.webp': ''
+  };
+
   // Colour photos first, then black & white, each kept in list order.
   const colour = files.filter(function (f) { return f.indexOf('Bl_') !== 0; });
   const mono = files.filter(function (f) { return f.indexOf('Bl_') === 0; });
-  const photos = colour.concat(mono).map(function (f) { return base + f; });
+  const ordered = colour.concat(mono);
+  const photos = ordered.map(function (f) { return base + f; });
+  const notes = ordered.map(function (f) { return captions[f] || ''; });
 
   function wrap(i) {
     return (i % photos.length + photos.length) % photos.length;
@@ -261,6 +282,7 @@ slideshow: false
   const viewer = document.getElementById('lightbox');
   const viewerImg = document.getElementById('lightbox-image');
   const viewerCount = document.getElementById('lightbox-count');
+  const viewerCaption = document.getElementById('lightbox-caption');
   const viewerClose = viewer.querySelector('.lightbox-close');
   let viewerIndex = 0;
   let returnFocus = null;
@@ -269,6 +291,9 @@ slideshow: false
     viewerIndex = wrap(i);
     viewerImg.src = photos[viewerIndex];
     viewerCount.textContent = (viewerIndex + 1) + ' / ' + photos.length;
+    viewerCaption.textContent = notes[viewerIndex];
+    viewerCaption.hidden = !notes[viewerIndex];
+    viewerImg.alt = notes[viewerIndex] || 'Photography by Nikolas Xiros';
     preload(viewerIndex + 1);
     preload(viewerIndex - 1);
   }

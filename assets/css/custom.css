@@ -908,13 +908,31 @@ a.skip-to-content {
   width: auto;
   height: auto;
   max-width: min(1400px, calc(100vw - 10rem));
-  max-height: calc(100vh - 6.5rem);
+  max-height: calc(100vh - 9rem);
   border-radius: 8px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
 }
 
+.lightbox-caption-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+/* The photo's note: light italic serif under the photo */
+.lightbox-caption {
+  font-style: italic;
+  font-size: 1.15rem;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.lightbox-caption[hidden] { display: none; }
+
 .lightbox-count {
-  margin-top: 0.9rem;
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -977,7 +995,7 @@ a.skip-to-content {
   }
 
   .lightbox { padding: 1rem 0.75rem 5rem; }
-  .lightbox-figure img { max-width: calc(100vw - 1.5rem); max-height: calc(100vh - 9rem); }
+  .lightbox-figure img { max-width: calc(100vw - 1.5rem); max-height: calc(100vh - 11rem); }
   .lightbox-arrow { position: absolute; bottom: 1.4rem; }
   .lightbox-prev { left: calc(50% - 60px); }
   .lightbox-next { right: calc(50% - 60px); }
