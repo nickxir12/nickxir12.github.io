@@ -59,12 +59,6 @@ academicons: true
     </div>
 
     <div class="project-card card">
-      <h3>Vision and Language Representational Alignment</h3>
-      <p><em>Master's Thesis</em></p>
-      <p>Exploring cross-modal representations between text and images using CLIP and DINOv2 models.</p>
-    </div>
-
-    <div class="project-card card">
       <h3>Multimodal Sentiment Analysis</h3>
       <p><em>Segregate, Refine, Integrate: Decomposing Multimodal Fusion for Sentiment Analysis</em></p>
       <div class="paper-links">
@@ -72,6 +66,12 @@ academicons: true
         <a class="paper-link paper-link-gh" href="https://github.com/nickxir12/All-Interactions-Matter" target="_blank" rel="noopener" title="Code on GitHub" aria-label="Code on GitHub"><i class="fab fa-github"></i></a>
       </div>
       <span class="venue-badge">Interspeech 2026</span>
+    </div>
+
+    <div class="project-card card">
+      <h3>Vision and Language Representational Alignment</h3>
+      <p><em>Master's Thesis</em></p>
+      <p>Exploring cross-modal representations between text and images using CLIP and DINOv2 models.</p>
     </div>
 
     <div class="project-card card">
