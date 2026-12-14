@@ -10,9 +10,31 @@ slideshow: false
 ---
 
 <section class="section-box personal-section">
-  <div class="personal-header">
-    <h2 class="section-title">Photography</h2>
-  </div>
+  <!-- Blog: lists every page that uses the "blog" layout, newest first. -->
+  <header class="p-head" id="blog">
+    <span class="p-eyebrow">Writing</span>
+    <h2 class="p-title">Blog</h2>
+  </header>
+
+  {% assign posts = site.pages | where: "layout", "blog" | sort: "date" | reverse %}
+  <ul class="blog-list">
+    {% for post in posts %}
+    <li>
+      <a class="blog-item" href="{{ post.url | relative_url }}">
+        <span class="blog-item-text">
+          <span class="blog-item-title">{{ post.title }}</span>
+          {% if post.description %}<span class="blog-item-desc">{{ post.description }}</span>{% endif %}
+        </span>
+        <span class="blog-item-date">{{ post.date | date: "%b %Y" }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+
+  <header class="p-head p-head-photos" id="photography">
+    <span class="p-eyebrow">Pictures</span>
+    <h2 class="p-title">Photography</h2>
+  </header>
 
   {% if page.slideshow %}
   <!-- Gallery layout switch: Collage or Slideshow (the original carousel). -->
