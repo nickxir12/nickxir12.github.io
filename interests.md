@@ -12,7 +12,6 @@ slideshow: false
 <section class="section-box personal-section">
   <!-- Blog: lists every page that uses the "blog" layout, newest first. -->
   <header class="p-head" id="blog">
-    <span class="p-eyebrow">Writing</span>
     <h2 class="p-title">Blog</h2>
   </header>
 
@@ -32,7 +31,6 @@ slideshow: false
   </ul>
 
   <header class="p-head p-head-photos" id="photography">
-    <span class="p-eyebrow">Pictures</span>
     <h2 class="p-title">Photography</h2>
   </header>
 

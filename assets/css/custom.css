@@ -1054,13 +1054,18 @@ a.skip-to-content {
   padding-top: 1rem;
 }
 
+/* The Personal page and blog posts use the blog's serif throughout. */
+.personal-section,
+.post {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
 .personal-header {
   text-align: center;
   margin-bottom: 1.6rem;
 }
 
-/* Section headings on the Personal page: a small accent label over a serif
-   title, no bar. */
+/* Section headings on the Personal page: a plain serif title, no bar. */
 .p-head {
   display: flex;
   flex-direction: column;
@@ -1071,14 +1076,7 @@ a.skip-to-content {
 }
 
 .p-head-photos { margin-top: 5rem; }
-
-.p-eyebrow {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
+#blog.p-head { margin-top: 2rem; }
 
 .p-title {
   margin: 0;
