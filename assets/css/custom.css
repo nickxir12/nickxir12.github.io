@@ -505,7 +505,7 @@ a.skip-to-content {
 }
 
 .news-item p em {
-  font-style: italic;
+  font-style: normal;
   font-weight: 700;
   color: var(--text-primary) !important;
 }
@@ -582,12 +582,12 @@ a.skip-to-content {
 .venue-badge {
   display: inline-block;
   margin-bottom: 0.75rem;
-  padding: 0.28rem 0.85rem;
+  padding: 0.36rem 1.05rem;
   border-radius: 99px;
   background: var(--accent-light);
   border: 1px solid rgba(232,145,74,0.35);
   color: var(--accent-deep);
-  font-size: 0.82rem;
+  font-size: 0.98rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   line-height: 1.3;
