@@ -506,7 +506,7 @@ a.skip-to-content {
 
 .news-item p em {
   font-style: italic;
-  font-weight: 400;
+  font-weight: 700;
   color: var(--text-primary) !important;
 }
 
@@ -576,6 +576,21 @@ a.skip-to-content {
   font-size: 0.92rem !important;
   color: var(--accent-green) !important;
   font-weight: 600;
+}
+
+/* Venue label at the top of a project card */
+.venue-badge {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  padding: 0.28rem 0.85rem;
+  border-radius: 99px;
+  background: var(--accent-light);
+  border: 1px solid rgba(232,145,74,0.35);
+  color: var(--accent-deep);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
 }
 
 /* arXiv logo link under each paper */

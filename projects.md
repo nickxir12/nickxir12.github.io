@@ -29,9 +29,9 @@ academicons: true
 <section class="section-box">
   <div class="project-list">
     <div class="project-card card">
+      <span class="venue-badge">MRL @ EMNLP 2026</span>
       <h3>A Multilingual Analysis of Mathematical (Un)Solvability Detection in LLMs</h3>
       <p>A multilingual benchmark of solvable and unsolvable math problems, showing that higher-resource languages like English flag unsolvable problems less faithfully.</p>
-      <p class="conference-note">Accepted at MRL Workshop @ EMNLP 2026.</p>
       <div class="paper-links">
         <a class="paper-link" href="https://arxiv.org/abs/2608.30463" target="_blank" rel="noopener" title="arXiv preprint" aria-label="arXiv preprint"><i class="ai ai-arxiv"></i></a>
         <a class="paper-link paper-link-gh" href="https://github.com/athena-ilsp/MoreCapableLessFaithful" target="_blank" rel="noopener" title="Code on GitHub" aria-label="Code on GitHub"><i class="fab fa-github"></i></a>
@@ -49,9 +49,9 @@ academicons: true
     </div>
 
     <div class="project-card card">
+      <span class="venue-badge">EMNLP 2026 · Main</span>
       <h3>Contrastive Routing for Mixture-of-Experts</h3>
       <p>Instead of routing on absolute magnitude, CoRM contrasts each token against an EMA of the layer's hidden states, concentrating the routing signal onto a low-dimensional separable subspace.</p>
-      <p class="conference-note">Accepted at EMNLP 2026 (Main).</p>
       <div class="paper-links">
         <a class="paper-link" href="https://arxiv.org/abs/2609.01100" target="_blank" rel="noopener" title="arXiv preprint" aria-label="arXiv preprint"><i class="ai ai-arxiv"></i></a>
         <a class="paper-link paper-link-gh" href="https://github.com/athena-ilsp/CoRM" target="_blank" rel="noopener" title="Code on GitHub" aria-label="Code on GitHub"><i class="fab fa-github"></i></a>
@@ -65,9 +65,9 @@ academicons: true
     </div>
 
     <div class="project-card card">
+      <span class="venue-badge">Interspeech 2026</span>
       <h3>Multimodal Sentiment Analysis</h3>
       <p><em>Segregate, Refine, Integrate: Decomposing Multimodal Fusion for Sentiment Analysis</em></p>
-      <p class="conference-note">Accepted at Interspeech 2026.</p>
       <div class="paper-links">
         <a class="paper-link" href="https://arxiv.org/abs/2607.12686" target="_blank" rel="noopener" title="arXiv preprint" aria-label="arXiv preprint"><i class="ai ai-arxiv"></i></a>
         <a class="paper-link paper-link-gh" href="https://github.com/nickxir12/All-Interactions-Matter" target="_blank" rel="noopener" title="Code on GitHub" aria-label="Code on GitHub"><i class="fab fa-github"></i></a>
