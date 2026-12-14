@@ -578,10 +578,10 @@ a.skip-to-content {
   font-weight: 600;
 }
 
-/* Venue label at the top of a project card */
+/* Venue label under a project's arXiv / GitHub links */
 .venue-badge {
   display: inline-block;
-  margin-bottom: 0.75rem;
+  margin-top: 0.9rem;
   padding: 0.36rem 1.05rem;
   border-radius: 99px;
   background: var(--accent-light);
