@@ -110,17 +110,17 @@ slideshow: false
   // A short note shown under each photo when it is opened. Leave a photo out
   // (or use '') to show no note.
   const captions = {
-    'Col_1.webp': 'Beijing, China · Summer 2025',
-    'Col_2.webp': '',
-    'Col_3.webp': '',
-    'Col_5.webp': '',
-    'Col_6.webp': '',
-    'Col_7.webp': '',
-    'Col_8.webp': '',
-    'Col_9.webp': '',
-    'Bl_1.webp': '',
-    'Bl_2.webp': '',
-    'Bl_3.webp': ''
+    'Col_1.webp': 'Beijing, China · August 2025',
+    'Col_2.webp': 'Lake Como, Italy · April 2026',
+    'Col_3.webp': 'Athens, Greece',
+    'Col_5.webp': 'Budapest, Hungary · December 2025',
+    'Col_6.webp': 'Budapest, Hungary · December 2025',
+    'Col_7.webp': 'Tanzania, Africa · August 2026',
+    'Col_8.webp': 'Tanzania, Africa · August 2026',
+    'Col_9.webp': 'Milan, Italy · April 2026',
+    'Bl_1.webp': 'Shanghai, China · August 2025',
+    'Bl_2.webp': 'Shanghai, China · August 2025',
+    'Bl_3.webp': 'Lake Como, Italy · April 2026'
   };
 
   // Colour photos first, then black & white, each kept in list order.
