@@ -1,5 +1,5 @@
-/* Fonts (Inter, Playfair Display) are linked from _layouts/default.html,
-   not @imported here, so they download in parallel with this file. */
+/* The site font (Playfair Display) is linked from _layouts/default.html,
+   not @imported here, so it downloads in parallel with this file. */
 
 /* =============================
    DESIGN TOKENS
@@ -45,11 +45,14 @@
 ============================= */
 *, *::before, *::after { box-sizing: border-box; }
 
+/* Buttons and form fields don't inherit the page font by default. */
+button, input, select, textarea { font-family: inherit; }
+
 html, body {
   min-height: 100%;
   margin: 0;
   padding: 0;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: 16px;
   line-height: 1.7;
   color: var(--text-primary);
@@ -72,7 +75,7 @@ body::before {
    TYPOGRAPHY
 ============================= */
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-weight: 700;
   letter-spacing: -0.4px;
   color: var(--heading);
