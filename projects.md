@@ -35,7 +35,7 @@ academicons: true
         <a class="paper-link" href="https://arxiv.org/abs/2608.30463" target="_blank" rel="noopener" title="arXiv preprint" aria-label="arXiv preprint"><i class="ai ai-arxiv"></i></a>
         <a class="paper-link paper-link-gh" href="https://github.com/athena-ilsp/MoreCapableLessFaithful" target="_blank" rel="noopener" title="Code on GitHub" aria-label="Code on GitHub"><i class="fab fa-github"></i></a>
       </div>
-      <span class="venue-badge">MRL @ EMNLP 2026</span>
+      <span class="venue-badge">EMNLP 2026 · MRL Workshop</span>
     </div>
 
     <div class="project-card card">
