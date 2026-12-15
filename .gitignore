@@ -3,3 +3,31 @@ _site/
 .jekyll-cache/
 .jekyll-metadata
 .sass-cache/
+
+# Full-size original photos. The site uses the 1400x935 .webp copies in this
+# folder, so camera originals stay on this computer only.
+assets/css/img/photos/*.jpg
+assets/css/img/photos/*.jpeg
+assets/css/img/photos/*.JPG
+assets/css/img/photos/*.JPEG
+assets/css/img/photos/*.png
+assets/css/img/photos/*.PNG
+assets/css/img/photos/*.heic
+assets/css/img/photos/*.HEIC
+assets/css/img/photos/*.dng
+assets/css/img/photos/*.DNG
+assets/css/img/photos/*.cr2
+assets/css/img/photos/*.CR2
+assets/css/img/photos/*.cr3
+assets/css/img/photos/*.CR3
+assets/css/img/photos/*.nef
+assets/css/img/photos/*.NEF
+assets/css/img/photos/*.arw
+assets/css/img/photos/*.ARW
+assets/css/img/photos/*.raf
+assets/css/img/photos/*.RAF
+
+# Operating-system clutter
+.DS_Store
+Thumbs.db
+desktop.ini
