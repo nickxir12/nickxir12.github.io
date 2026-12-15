@@ -45,8 +45,8 @@ academicons: true
         <a class="paper-link" href="https://arxiv.org/abs/2607.05013" target="_blank" rel="noopener" title="arXiv preprint" aria-label="arXiv preprint"><i class="ai ai-arxiv"></i></a>
         <a class="paper-link paper-link-gh" href="https://github.com/nickxir12/KnowledgeVerbalization" target="_blank" rel="noopener" title="Code on GitHub" aria-label="Code on GitHub"><i class="fab fa-github"></i></a>
       </div>
-      <span class="venue-badge venue-badge-muted">Under Review</span>
       <img class="project-figure" src="{{ '/assets/css/img/Projects/Figure_Verb.png' | relative_url }}" alt="Diagram: an unsolvable license-plate problem; internal probing shows the model's Knowledge direction says the problem is unsolvable (K = +0.72) while its Verbalization direction says it will output a solution (V = -2.59), and the response gives the answer 1170." loading="lazy">
+      <span class="venue-badge venue-badge-muted">Under Review</span>
     </div>
 
     <div class="project-card card">

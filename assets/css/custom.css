@@ -271,15 +271,15 @@ a.skip-to-content {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  width: 340px;
+  width: 400px;
   /* Stays in view while the bio and news scroll past. */
   position: sticky;
   top: calc(68px + 2rem);
 }
 
 .hero-pic {
-  width: 320px;
-  height: 320px;
+  width: 384px;
+  height: 384px;
   border-radius: 50%;
   object-fit: cover;
   border: 3px solid var(--accent);
@@ -295,21 +295,21 @@ a.skip-to-content {
 .profile-info { margin-top: 1.25rem; width: 100%; }
 
 .profile-name {
-  font-size: 1.3rem;
+  font-size: 1.6rem;
   font-weight: 700;
   color: var(--heading);
   margin: 0 0 0.25rem;
 }
 
 .profile-role {
-  font-size: 0.95rem;
+  font-size: 1.15rem;
   color: var(--text-muted);
   margin: 0 0 0.25rem;
   line-height: 1.4;
 }
 
 .profile-location {
-  font-size: 0.92rem;
+  font-size: 1.1rem;
   color: var(--text-muted);
   margin-bottom: 1.1rem;
   display: flex;
@@ -320,7 +320,7 @@ a.skip-to-content {
 
 .profile-links {
   display: flex;
-  gap: 0.6rem;
+  gap: 0.75rem;
   justify-content: center;
   flex-wrap: wrap;
 }
@@ -329,8 +329,8 @@ a.skip-to-content {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 52px;
+  height: 52px;
   border-radius: var(--radius-sm);
   background: var(--bg-surface);
   border: 1.5px solid var(--border);
@@ -340,7 +340,7 @@ a.skip-to-content {
   box-shadow: var(--shadow-sm);
 }
 
-.profile-links a i { font-size: 1.25rem; }
+.profile-links a i { font-size: 1.5rem; }
 
 .profile-links a:hover {
   background: var(--accent-light);
@@ -594,12 +594,12 @@ a.skip-to-content {
 .venue-badge {
   display: inline-block;
   margin-top: 0.9rem;
-  padding: 0.36rem 1.05rem;
+  padding: 0.43rem 1.26rem;
   border-radius: 99px;
   background: var(--accent-light);
   border: 1px solid rgba(232,145,74,0.35);
   color: var(--accent-deep);
-  font-size: 0.98rem;
+  font-size: 1.18rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   line-height: 1.3;
